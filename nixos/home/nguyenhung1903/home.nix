@@ -15,12 +15,12 @@
   imports = [
     ./obs-nvidia.nix
     ./zoom.nix
-    ./vscode.nix
+    #./vscode.nix
   ];
 
   home.packages = [
      pkgs.google-chrome
-     #pkgs.vscode
+     pkgs.vscode
   ];
   # --------------------------------------------------
   # Home Manager

@@ -8,30 +8,17 @@
   imports =
     [ # Include the results of the hardware scan.
       	./hardware-configuration.nix
+	./custom.nix
 	#./input-method.nix
     	./modules/zsh.nix
         ./modules/anydesk.nix
-    	#./modules/vscode.nix
+	./desktop-managers/gnome.nix
+
     ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
- 
-
-#  boot.kernelPackages = pkgs.linuxPackagesFor (
-#    pkgs.linux_6_18.override {
-#      argsOverride = rec {
-#	version = "6.18.56";
-#	modDirVersion = "6.18.56";
-#
-#	src = pkgs.fetchurl {
-#	  url = "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${version}.tar.xz";
-#	  hash = lib.fakeHash;
-#	};
-#      };
-#    }
-#  );
  
   networking.hostName = "zbookg7"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -85,7 +72,6 @@
       ];
     };
   };
-
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -231,32 +217,4 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
-  
-  services.fprintd.enable = true;
-  services.logind = {
-	lidSwitch = "suspend-then-hibernate";
-	lidSwitchExternalPower = "suspend-then-hibernate";
-	lidSwitchDocked = "ignore";
-  };
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  
-  # Garbage Collector Setting
-  nix.gc.automatic = true;
-  nix.gc.dates = "daily";
-  nix.gc.options = "--delete-older-than 7d";
-
-  programs.steam = {
-	enable = true;
-
-	remotePlay.openFirewall = true;
-	dedicatedServer.openFirewall = true;
-	extraCompatPackages = with pkgs; [
-   		 proton-ge-bin
-  	];
-  };
-
 }
