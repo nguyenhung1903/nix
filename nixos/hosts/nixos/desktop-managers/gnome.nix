@@ -53,10 +53,10 @@ in
     gnomeExtensions.blur-my-shell
     gnomeExtensions.dash-to-dock
     gnomeExtensions.appindicator
-    gnomeExtensions.coverflow-alt-tab                          # switcher có preview, liệt kê từng cửa sổ
-    gnomeExtensions.just-perfection                            # chỉnh tốc độ animation
-    gnomeExtensions.panel-date-format                          # tự chọn định dạng ngày giờ trên panel
-    gnomeExtensions.transparent-top-bar-adjustable-transparency # giữ thanh trên trong suốt, không đen khi app phóng to
+    gnomeExtensions.coverflow-alt-tab                           # switcher có preview, liệt kê từng cửa sổ
+    gnomeExtensions.just-perfection                             # chỉnh tốc độ animation
+    gnomeExtensions.panel-date-format                           # định dạng ngày giờ trên panel
+    gnomeExtensions.transparent-top-bar-adjustable-transparency # thanh trên không đen khi app phóng to
   ];
 
   services.udev.packages = [ pkgs.gnome-settings-daemon ];  # cho appindicator
@@ -170,9 +170,11 @@ in
 
         # ---------- Phím tắt chuyển cửa sổ ----------
         "org/gnome/desktop/wm/keybindings" = {
+          # Chuyển theo từng cửa sổ (không gom nhóm theo app)
           switch-windows = [ "<Super>Tab" "<Control>Tab" "<Alt>Tab" ];
           switch-windows-backward = [ "<Shift><Super>Tab" "<Shift><Control>Tab" "<Shift><Alt>Tab" ];
 
+          # Bỏ kiểu chuyển theo nhóm app để không bị đè phím
           switch-applications = lib.gvariant.mkEmptyArray lib.gvariant.type.string;
           switch-applications-backward = lib.gvariant.mkEmptyArray lib.gvariant.type.string;
         };
@@ -246,8 +248,8 @@ in
 
         # ---------- Transparent Top Bar ----------
         "org/gnome/shell/extensions/transparent-top-bar" = {
-          transparency = lib.gvariant.mkInt32 0;   # độ đục của thanh: 0 = trong suốt hoàn toàn
-          dark-full-screen = false;                # không chuyển đen khi app phóng to / full màn hình
+          transparency = lib.gvariant.mkInt32 0;   # 0 = trong suốt hoàn toàn
+          dark-full-screen = false;                # không chuyển đen khi app phóng to
         };
 
         # ---------- Định dạng ngày giờ trên panel ----------
@@ -260,7 +262,7 @@ in
           animation = lib.gvariant.mkInt32 3;   # 1 = mặc định, 2 = nhanh, 3 = nhanh hơn, 4 = rất nhanh
         };
 
-        # ---------- Dash to Dock (nhẹ hơn: nền cố định, không đổi động) ----------
+        # ---------- Dash to Dock (nhẹ: nền cố định, không đổi động) ----------
         "org/gnome/shell/extensions/dash-to-dock" = {
           dock-position = "BOTTOM";
           dock-fixed = false;
@@ -275,13 +277,17 @@ in
           click-action = "minimize-or-previews";
         };
 
-        # ---------- Blur my Shell (giữ aero ở panel, tắt blur nặng) ----------
+        # ---------- Blur my Shell (chỉ giữ ở panel, tắt phần còn lại) ----------
         "org/gnome/shell/extensions/blur-my-shell/panel" = {
           blur = true;
           sigma = lib.gvariant.mkInt32 12;       # sigma thấp = nhẹ GPU hơn
           brightness = 0.8;
           static-blur = true;                    # blur tĩnh: đỡ tính lại mỗi frame
           override-background = false;           # để Transparent Top Bar lo phần nền
+        };
+
+        "org/gnome/shell/extensions/blur-my-shell/dash-to-dock" = {
+          blur = false;
         };
 
         "org/gnome/shell/extensions/blur-my-shell/overview" = {
