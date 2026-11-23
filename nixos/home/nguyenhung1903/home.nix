@@ -21,6 +21,8 @@
   home.packages = [
      pkgs.google-chrome
      pkgs.vscode
+     pkgs.sqlite
+     pkgs.dbeaver-bin
   ];
   # --------------------------------------------------
   # Home Manager

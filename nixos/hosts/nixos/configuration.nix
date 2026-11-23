@@ -8,12 +8,12 @@
   imports =
     [ # Include the results of the hardware scan.
       	./hardware-configuration.nix
-	./custom.nix
+        ./custom.nix
 	#./input-method.nix
     	./modules/zsh.nix
         ./modules/anydesk.nix
 	./desktop-managers/gnome.nix
-
+        ./modules/gdrive.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -156,7 +156,8 @@
     zip
     unzip
     lazydocker
-
+    rclone
+    conda
     # ICON - GNOME
     gnome-tweaks
     dconf-editor
